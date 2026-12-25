@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow: hidden;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Crisp thin scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.45);
+}
+
+/* Rendered Markdown prose inside trace messages */
+.trace-prose {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  word-break: break-word;
+}
+.trace-prose > *:first-child {
+  margin-top: 0;
+}
+.trace-prose > *:last-child {
+  margin-bottom: 0;
+}
+.trace-prose p {
+  margin: 0.65em 0;
+}
+.trace-prose h1, .trace-prose h2, .trace-prose h3, .trace-prose h4 {
+  font-weight: 600;
+  margin: 1.1em 0 0.45em;
+  line-height: 1.3;
+}
+.trace-prose h1 { font-size: 1.15rem; }
+.trace-prose h2 { font-size: 1.05rem; }
+.trace-prose h3 { font-size: 0.95rem; }
+.trace-prose ul, .trace-prose ol {
+  margin: 0.5em 0;
+  padding-left: 1.4em;
+}
+.trace-prose ul { list-style-type: disc; }
+.trace-prose ol { list-style-type: decimal; }
+.trace-prose li { margin: 0.2em 0; }
+.trace-prose blockquote {
+  border-left: 2.5px solid rgba(113, 113, 122, 0.35);
+  padding-left: 0.85em;
+  margin: 0.65em 0;
+  opacity: 0.88;
+}
+.trace-prose code {
+  font-size: 0.8125rem;
+  padding: 0.12em 0.35em;
+  border-radius: 4px;
+  background: rgba(113, 113, 122, 0.13);
+}
+.trace-prose pre {
+  margin: 0.75em 0;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  background: rgba(24, 24, 27, 0.05);
+  border: 1px solid rgba(113, 113, 122, 0.18);
+}
+.dark .trace-prose pre {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.trace-prose pre code {
+  background: transparent;
+  padding: 0;
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+.trace-prose table {
+  border-collapse: collapse;
+  margin: 0.75em 0;
+  width: 100%;
+  font-size: 0.8125rem;
+}
+.trace-prose th, .trace-prose td {
+  border: 1px solid rgba(113, 113, 122, 0.25);
+  padding: 0.35rem 0.6rem;
+  text-align: left;
+}
+.trace-prose th {
+  font-weight: 600;
+  background: rgba(113, 113, 122, 0.08);
+}
+.trace-prose hr {
+  border: none;
+  border-top: 1px solid rgba(113, 113, 122, 0.22);
+  margin: 1rem 0;
+}

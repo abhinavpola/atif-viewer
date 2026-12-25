@@ -1,0 +1,7 @@
+name = "atif-viewer"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "dist"
+
+[[r2_buckets]]
+binding = "EVAL_TRACES"
+bucket_name = "eval-traces"
